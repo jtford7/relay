@@ -89,7 +89,7 @@ export function formatSessionMarkdown(session: Session, entries: Entry[], custom
     `**Started:** ${started(session)}  `,
     `**Questions asked:** ${entries.length}`,
     "",
-    "> Answers below were generated during the call from the Duo document " +
+    "> Answers below were generated during the call from the document " +
       "set and knowledge base. They are working notes, not verified fact — " +
       "check anything before it reaches a customer in writing.",
     "",

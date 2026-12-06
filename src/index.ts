@@ -1,7 +1,7 @@
 /**
  * index.ts — Relay's HTTP surface.
  *
- * Relay is the one piece of the Duo Sales Assistant that needs nothing from
+ * Relay is the live-call assistant. It needs nothing from
  * the company: a rep asks a question mid-call, Relay searches their own
  * documents and knowledge notes, and Gemini answers from those passages
  * with the sources named. Everything else in the local app (pipeline,
@@ -218,7 +218,7 @@ async function buildAsk(env: Env, question: string, customer: string, depth: str
     `### CUSTOMER\n${shortProfile(profile ? { ...profile } : null)}`,
   ];
   if (docHits.length) {
-    parts.push(`### PASSAGES FROM THE REP'S OWN DUO DOCUMENTS\n${formatForPrompt(docHits)}`);
+    parts.push(`### PASSAGES FROM THE REP'S OWN DOCUMENTS\n${formatForPrompt(docHits)}`);
   }
   if (kbHits.length) {
     parts.push(`### RELEVANT KNOWLEDGE BASE NOTES\n${formatForPrompt(kbHits)}`);

@@ -101,7 +101,7 @@ const cookie = (login.headers.get("set-cookie") || "").split(";")[0];
 /**
  * Decide whether a file is a document or a knowledge note.
  *
- * The live prompt ranks the rep's own Duo documents above the knowledge
+ * The live prompt ranks the rep's own product documents above the knowledge
  * base, so this split decides what wins when both have something to say.
  * Verified product facts are documents; anything authored — guidance,
  * templates, playbooks — plus indexes and glossaries are notes.

@@ -1,7 +1,7 @@
 # Relay
 
-The live-call half of the DUO Sales Assistant, running on Cloudflare instead
-of a laptop. Ask a question mid-call, Relay searches your own Duo documents
+The live-call assistant, running on Cloudflare instead
+of a laptop. Ask a question mid-call, RELAY searches your own documents
 and knowledge notes, and Gemini answers from those passages with the sources
 named. Grade the answer, write the correction, and the correction becomes
 part of what Relay searches next time.

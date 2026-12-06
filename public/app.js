@@ -276,7 +276,7 @@ function renderAsk(main) {
         el("p", { className: "lede" },
           asked
             ? `${asked} question${asked === 1 ? "" : "s"} asked${session?.customer ? ` · ${session.customer}` : ""}. Answers come from your own documents and knowledge notes — check anything before it reaches a customer in writing.`
-            : "Ask anything mid-call. Relay searches your own Duo documents and knowledge notes, then answers from those passages with the sources named."),
+            : "Ask anything mid-call. Relay searches your own documents and knowledge notes, then answers from those passages with the sources named."),
       ),
       el("div", { className: "row" },
         asked ? el("button", { className: "btn", onclick: wrapUp }, "Wrap up") : null,
@@ -645,7 +645,7 @@ async function renderKnowledge(main) {
   main.append(
     el("h1", {}, "Knowledge"),
     el("p", { className: "lede" },
-      "Everything Relay can answer from. Documents are your own Duo material; notes are what you write yourself, including corrections folded back in from calls. Both are searched on every question — documents first."),
+      "Everything Relay can answer from. Documents are your own product material; notes are what you write yourself, including corrections folded back in from calls. Both are searched on every question — documents first."),
     el("div", { id: "docStats", className: "stats" }),
     uploadCard(),
     noteCard(),
