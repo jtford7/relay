@@ -689,7 +689,7 @@ function uploadCard() {
 }
 
 function noteCard() {
-  const name = el("input", { type: "text", placeholder: "duo-pricing-notes.md" });
+  const name = el("input", { type: "text", placeholder: "pricing-notes.md" });
   const body = el("textarea", { placeholder: "Write what you know. A battle card, an objection and its answer, a correction from a call." });
   const save = el("button", { className: "btn primary" }, "Save note");
 
