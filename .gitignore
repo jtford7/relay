@@ -1,0 +1,28 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+!.env.local.example
+.dev.vars
+!.dev.vars.example
+*.pem
+*.key
+secrets.toml
+# Dependencies, caches, builds
+node_modules/
+.wrangler/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+__pycache__/
+.venv/
+venv/
+# AI agent local state
+.claude/
+.codex/

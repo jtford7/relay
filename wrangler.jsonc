@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // The workers.dev URL is how you reach Relay. Preview URLs are off: every
+  // deployed version would otherwise get its own public hostname, and this
+  // holds a rep's own call notes behind one passphrase.
+  "workers_dev": true,
+  "preview_urls": false,
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Without this, a request to /api/* that matches no file would be
+    // answered with index.html by the asset handler instead of reaching
+    // the Worker.
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "relay",
+      "database_id": "<your-d1-database-id>"
+    }
+  ],
+
+  "vectorize": [
+    { "binding": "VECTORIZE", "index_name": "relay-chunks" }
+  ],
+
+  // R2 keeps the original bytes of uploaded files and archives each saved
+  // call as markdown. It is optional: Relay stores the extracted text and
+  // the call itself in D1 either way. To turn it on, enable R2 once in the
+  // Cloudflare dashboard, run `wrangler r2 bucket create relay-files`, and
+  // uncomment the binding below.
+  // "r2_buckets": [
+  //   { "binding": "FILES", "bucket_name": "relay-files" }
+  // ],
+
+  "ai": { "binding": "AI" },
+
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.6-flash",
+    "EMBED_MODEL": "@cf/baai/bge-base-en-v1.5"
+  }
+}

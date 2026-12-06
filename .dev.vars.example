@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `wrangler dev`, and set the same three with
+# `wrangler secret put <NAME>` for the deployed Worker.
+GEMINI_API_KEY=your_gemini_key_here
+RELAY_PASSWORD=pick-a-long-passphrase
+SESSION_SECRET=another-long-random-string

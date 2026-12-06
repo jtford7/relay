@@ -1,0 +1,27 @@
+{
+  "name": "relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute relay --local --file=./migrations/0001_init.sql",
+    "db:remote": "wrangler d1 execute relay --remote --file=./migrations/0001_init.sql",
+    "seed:local": "node scripts/seed.mjs http://localhost:8787",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261116.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.163.0"
+  },
+  "dependencies": {
+    "hono": "^4.13.19",
+    "unpdf": "^2.2.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261116.1": true
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay</title>
+<meta name="description" content="Answers from your own Duo documents, during the call.">
+<link rel="icon" type="image/svg+xml" href="/relay-mark.svg">
+<link rel="apple-touch-icon" href="/relay-mark.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <form id="loginForm" class="gate-card">
+    <div class="gate-head">
+      <img src="/relay-mark.svg" alt="" class="gate-logo">
+      <div class="gate-mark">RELAY</div>
+    </div>
+    <p class="gate-sub">Answers from your own Duo documents, during the call.</p>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Passphrase" required>
+    <button type="submit" class="btn primary wide">Unlock</button>
+    <div id="loginError" class="error" hidden></div>
+  </form>
+</div>
+
+<div id="shell" class="shell" hidden>
+  <nav class="rail">
+    <img src="/relay-mark.svg" alt="Relay" class="rail-mark">
+    <button class="rail-btn" data-nav="ask" title="Live call">
+      <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v4"/></svg>
+      <span>Ask</span>
+    </button>
+    <button class="rail-btn" data-nav="knowledge" title="Knowledge">
+      <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M13 3v5h5M8 13h8M8 17h5"/></svg>
+      <span>Docs</span>
+    </button>
+    <button class="rail-btn" data-nav="calls" title="Saved calls">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+      <span>Calls</span>
+    </button>
+    <button class="rail-btn" data-nav="gaps" title="Knowledge gaps">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span>Gaps</span>
+    </button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn quiet" id="fullScreen" title="Full screen (Esc to leave)" hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      <span>Full</span>
+    </button>
+    <button class="rail-btn quiet" id="signOut" title="Sign out">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span>Out</span>
+    </button>
+  </nav>
+
+  <main id="main"></main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
